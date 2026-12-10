@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324" width="1520" height="648" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">
+  <title>IPC akış diyagramı — iki süreç, iki pipe</title>
+  <rect width="760" height="324" fill="#ffffff"/>
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b6b6b"/>
+    </marker>
+  </defs>
+  <text x="24" y="34" font-size="15" font-weight="bold" fill="#1f1f1f">Çift yönlü iletişim için iki ayrı tek yönlü pipe gerekir</text>
+
+  <!-- Ebeveyn -->
+  <rect x="24" y="64" width="216" height="192" rx="8" fill="none" stroke="#6b6b6b" stroke-width="1.25"/>
+  <text x="132" y="88" text-anchor="middle" font-weight="bold" fill="#1f1f1f">Ebeveyn süreç</text>
+  <text x="132" y="106" text-anchor="middle" font-size="11.5" fill="#666">PID 317</text>
+  <text x="40" y="136" font-size="11.5" fill="#1f1f1f">1. Popen: iki pipe açar</text>
+  <text x="40" y="164" font-size="11.5" fill="#1f1f1f">2. Mesajı yazar + flush</text>
+  <text x="40" y="192" font-size="11.5" fill="#1f1f1f">5. Cevabı readline ile okur</text>
+  <text x="40" y="220" font-size="11.5" fill="#1f1f1f">6. stdin yazma ucunu kapatır</text>
+
+  <!-- Kernel -->
+  <rect x="264" y="64" width="232" height="192" rx="8" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="380" y="88" text-anchor="middle" font-weight="bold" fill="#1f1f1f">İşletim sistemi çekirdeği</text>
+  <rect x="280" y="104" width="200" height="56" rx="8" fill="#2f6fd6" fill-opacity="0.12" stroke="#2f6fd6" stroke-width="2"/>
+  <text x="380" y="128" text-anchor="middle" font-weight="bold" fill="#1f1f1f">Pipe 1: ebeveyn → çocuk</text>
+  <text x="380" y="148" text-anchor="middle" font-size="11.5" fill="#666">64 KiB tampon · FIFO</text>
+  <rect x="280" y="184" width="200" height="56" rx="8" fill="#2f6fd6" fill-opacity="0.12" stroke="#2f6fd6" stroke-width="2"/>
+  <text x="380" y="208" text-anchor="middle" font-weight="bold" fill="#1f1f1f">Pipe 2: çocuk → ebeveyn</text>
+  <text x="380" y="228" text-anchor="middle" font-size="11.5" fill="#666">64 KiB tampon · FIFO</text>
+
+  <!-- Çocuk -->
+  <rect x="520" y="64" width="216" height="192" rx="8" fill="none" stroke="#6b6b6b" stroke-width="1.25"/>
+  <text x="628" y="88" text-anchor="middle" font-weight="bold" fill="#1f1f1f">Çocuk süreç</text>
+  <text x="628" y="106" text-anchor="middle" font-size="11.5" fill="#666">PID 319</text>
+  <text x="536" y="136" font-size="11.5" fill="#1f1f1f">3. Okur, büyük harfe çevirir</text>
+  <text x="536" y="164" font-size="11.5" fill="#1f1f1f">4. Cevabı yazar + flush</text>
+  <text x="536" y="192" font-size="11.5" fill="#1f1f1f">7. EOF görür, çıkar (kod 0)</text>
+
+  <!-- Oklar -->
+  <g fill="none" stroke="#6b6b6b" stroke-width="1.25">
+    <path d="M240 132H280" marker-end="url(#ok)"/>
+    <path d="M480 132H520" marker-end="url(#ok)"/>
+    <path d="M520 212H480" marker-end="url(#ok)"/>
+    <path d="M280 212H240" marker-end="url(#ok)"/>
+  </g>
+
+  <text x="24" y="288" font-size="11.5" fill="#555">Tampon dolarsa yazan süreç bekler; iki tampon birden dolarsa iki süreç birbirini bekleyip kilitlenir (Deney 4).</text>
+  <text x="24" y="308" font-size="11.5" fill="#555">Ebeveyn Pipe 1'in yazma ucunu kapatınca çocuk EOF alır ve okuma döngüsünden çıkar.</text>
+</svg>
