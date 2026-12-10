@@ -1,0 +1,55 @@
+{
+  "platform": "linux",
+  "python": "3.13.18",
+  "deney1": {
+    "parent_pid": 317,
+    "child_pid": 319,
+    "fifo": true,
+    "integrity": true,
+    "separate": true,
+    "eof_exit_code": 0,
+    "rtt_ms": 0.034,
+    "first_round_ms": 4.685,
+    "child_stderr": "[child 319] EOF alındı, 1005 mesaj işlendi, çıkılıyor"
+  },
+  "deney2": {
+    "capacity_bytes": 65536
+  },
+  "deney3": [
+    {
+      "chunk": 64,
+      "seconds": 0.6208,
+      "MiB_per_s": 103.1,
+      "write_calls": 1048576
+    },
+    {
+      "chunk": 512,
+      "seconds": 0.1551,
+      "MiB_per_s": 412.6,
+      "write_calls": 131072
+    },
+    {
+      "chunk": 4096,
+      "seconds": 0.054,
+      "MiB_per_s": 1186.0,
+      "write_calls": 16384
+    },
+    {
+      "chunk": 65536,
+      "seconds": 0.0609,
+      "MiB_per_s": 1050.9,
+      "write_calls": 1024
+    },
+    {
+      "chunk": 1048576,
+      "seconds": 0.0765,
+      "MiB_per_s": 836.6,
+      "write_calls": 64
+    }
+  ],
+  "deney4": {
+    "naive_deadlock": true,
+    "communicate_ok": true,
+    "communicate_s": 0.047
+  }
+}

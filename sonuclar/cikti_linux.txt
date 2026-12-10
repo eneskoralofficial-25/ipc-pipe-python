@@ -1,0 +1,31 @@
+Python 3.13.18 | platform: linux
+
+=== DENEY 1: İki süreç arasında pipe ile çift yönlü mesajlaşma ===
+Ebeveyn PID = 317, Çocuk PID = 319
+  gönderildi #0: 'merhaba süreç'              -> cevap: 'MERHABA SÜREÇ'
+  gönderildi #1: 'kastamonu'                  -> cevap: 'KASTAMONU'
+  gönderildi #2: 'pipe fifo düzenindedir'     -> cevap: 'PIPE FIFO DÜZENINDEDIR'
+  gönderildi #3: 'ipc'                        -> cevap: 'IPC'
+  gönderildi #4: 'son mesaj'                  -> cevap: 'SON MESAJ'
+  ilk 5 mesajın ortalaması (süreç açılışı dahil): 4.685 ms
+  çocuk stderr: [child 319] EOF alındı, 1005 mesaj işlendi, çıkılıyor
+  çıkış kodu = 0
+  sıra korundu (FIFO): True | veri bozulmadı: True | farklı süreçler: True
+  ısınmış RTT (1000 mesaj ortalaması): 0.034 ms
+
+=== DENEY 2: Pipe tampon kapasitesi ===
+  okuyan olmadan yazılabilen veri: 65536 bayt (64 KiB)
+  -> Tampon dolduğunda normal (bloklayan) bir yazıcı burada BEKLER.
+
+=== DENEY 3: Parça boyutuna göre aktarım hızı (64 MiB veri) ===
+  parça       64 B |  1048576 write çağrısı |   0.621 s |    103.1 MiB/s
+  parça      512 B |   131072 write çağrısı |   0.155 s |    412.6 MiB/s
+  parça     4096 B |    16384 write çağrısı |   0.054 s |   1186.0 MiB/s
+  parça    65536 B |     1024 write çağrısı |   0.061 s |   1050.9 MiB/s
+  parça  1048576 B |       64 write çağrısı |   0.077 s |    836.6 MiB/s
+
+=== DENEY 4: Çift yönlü pipe'ta kilitlenme (4 MiB) ===
+  (a) 'önce hepsini yaz, sonra oku': 3 s içinde bitti mi? HAYIR -> KİLİTLENME
+  (b) communicate(): 0.047 s, gelen veri gönderilenle birebir aynı: True
+
+Sonuçlar ipc_sonuclar.json dosyasına yazıldı.
